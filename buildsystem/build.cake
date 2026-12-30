@@ -79,7 +79,7 @@ Task("Publish")
     .IsDependentOn("Package-windows-classic-nightly")
     .Does(() =>
 {
-    var nugetPushSettings = new NuGetPushSettings 
+    var nugetPushSettings = new DotNetNuGetPushSettings 
     {
         Source = FeedzSourceURL,
         ApiKey = EnvironmentVariable(FEEDZ),
@@ -93,7 +93,7 @@ Task("Publish")
     else
     {
         Console.WriteLine($"Attempting to push ./{WindowsPackageName}.{packageVersionWin64}.{nupkg}");
-        NuGetPush($"./{WindowsPackageName}.4.0.0-alpha-{packageVersionWin64}.{nupkg}", nugetPushSettings);   
+        DotNetNuGetPush($"./{WindowsPackageName}.4.0.0-alpha-{packageVersionWin64}.{nupkg}", nugetPushSettings);   
     }
 });
 
