@@ -3,14 +3,14 @@ steps:
   displayName: 'Use .NET Core SDK'
   inputs:
     packageType: sdk
-    version: 8.0.300
+    version: 10.0.405
 
 - task: DotNetCoreCLI@2
   displayName: 'Install Cake'
   inputs:
     command: custom
     custom: 'tool'
-    arguments: 'install cake.tool --global'
+    arguments: 'install cake.tool --global --version 6.3.0'
 
 - script: |
     sudo wget -O /usr/local/bin/nuget.exe https://dist.nuget.org/win-x86-commandline/latest/nuget.exe
